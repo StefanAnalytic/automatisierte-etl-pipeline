@@ -1,0 +1,12 @@
+graph TD
+    A[Raw Sales CSV/API] -->|Python Boto3| B(AWS S3 - Bronze/Raw)
+    B -->|Apache Spark| C(AWS S3 - Silver/Cleaned Parquet)
+    C -->|Apache Spark / SQL| D[(Postgres/Redshift - Gold/Star Schema)]
+    D --> E[BI Dashboards]
+    
+    subgraph Orchestration
+    F((Apache Airflow)) -. triggers .-> A
+    F -. triggers .-> B
+    F -. triggers .-> C
+    F -. triggers .-> D
+    end

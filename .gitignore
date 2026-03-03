@@ -1,0 +1,24 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Airflow & Docker
+logs/
+plugins/
+airflow.db
+*.pid
+
+# Daten (Wir wollen keine DSGVO-kritischen CSVs auf Github!)
+data/
+etl/*.csv
+etl/*.parquet
+
+# OS & IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Environment / Secrets
+.env
